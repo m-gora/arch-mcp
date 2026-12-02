@@ -48,6 +48,7 @@ nav:
           - Registry and MCP Server: architecture/05-building-block-view/registry-and-mcp-server.md
       - Runtime View:
           - Register and Browse an Architecture: architecture/06-runtime-view/register-and-browse-an-architecture.md
+          - Search Architecture Documents: architecture/06-runtime-view/search-architecture-documents.md
           - Reject a Stale Document Edit: architecture/06-runtime-view/reject-a-stale-document-edit.md
           - Supersede an Accepted ADR: architecture/06-runtime-view/supersede-an-accepted-adr.md
       - Deployment View:
@@ -55,6 +56,7 @@ nav:
       - Concepts:
           - ADR Lifecycle and Superseding: architecture/08-concepts/adr-lifecycle-and-superseding.md
           - Collection and Chapter Tool Design: architecture/08-concepts/collection-and-chapter-tool-design.md
+          - Full-Text Architecture Discovery: architecture/08-concepts/full-text-discovery.md
           - Frontmatter as Canonical Metadata: architecture/08-concepts/frontmatter-as-canonical-metadata.md
           - Optimistic Concurrency: architecture/08-concepts/optimistic-concurrency-for-document-edits.md
       - Architecture Decisions:
@@ -66,6 +68,7 @@ nav:
           - ADR-0006: architecture/09-architecture-decisions/adr-0006-defer-deletion-move-and-legacy-migration-workflows-from-the-mcp-server-v1.md
           - ADR-0007: architecture/09-architecture-decisions/adr-0007-group-collection-operations-and-fixed-chapter-operations-into-a-compact-mcp-tool-surface.md
           - ADR-0008: architecture/09-architecture-decisions/adr-0008-use-github-actions-release-please-and-mkdocs-for-project-automation.md
+          - ADR-0009: architecture/09-architecture-decisions/adr-0009-use-minisearch-for-in-memory-architecture-search.md
       - Quality Requirements:
           - Correctness: architecture/10-quality-requirements/correctness.md
           - Interoperability: architecture/10-quality-requirements/interoperability.md

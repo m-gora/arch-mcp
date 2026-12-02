@@ -12,7 +12,7 @@ describe("MCP tool surface", () => {
     if (temporary) await rm(temporary, { recursive: true, force: true });
   });
 
-  it("registers exactly nine tools and exposes guidance on demand", async () => {
+  it("registers exactly ten tools and exposes guidance on demand", async () => {
     temporary = await mkdtemp(join(tmpdir(), "arch-mcp-tools-test-"));
     const config = join(temporary, "registry.json");
     await writeFile(config, JSON.stringify({ architectures: [] }), "utf8");
@@ -25,9 +25,9 @@ describe("MCP tool surface", () => {
     try {
       await client.connect(transport);
       const { tools } = await client.listTools();
-      expect(tools).toHaveLength(9);
+      expect(tools).toHaveLength(10);
       expect(tools.map((tool) => tool.name).sort()).toEqual([
-        "arch_describe", "arch_lint", "arch_overview", "arch_registry", "chapter_edit", "chapter_read",
+        "arch_describe", "arch_lint", "arch_overview", "arch_registry", "arch_search", "chapter_edit", "chapter_read",
         "collection_add", "collection_edit", "collection_read",
       ]);
       const description = await client.callTool({ name: "arch_describe", arguments: { type: "building_block" } });

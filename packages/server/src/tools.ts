@@ -7,7 +7,8 @@ import {
   addCollection, describeType, editChapter, editCollection, lintArchitecture,
   readArchitectureOverview, readChapter, readCollection,
 } from "./generic-documents.js";
-import { normalizeArchitecturePath, readRegistry, writeRegistry } from "./registry.js";
+import { getArchitecture, normalizeArchitecturePath, readRegistry, writeRegistry } from "./registry.js";
+import { searchArchitecture } from "./search.js";
 
 const collectionType = z.enum(collectionTypes);
 const chapterType = z.enum(["introduction", "constraints", "context", "strategy", "glossary"]);
@@ -63,12 +64,22 @@ export function registerTools(server: McpServer): void {
     return registration;
   });
 
-  register(server, "arch_overview", "Start here for broad questions. Returns only document IDs, titles, summaries, statuses, tags, and filter metadata across an architecture; use collection_read or chapter_read for full content.", {
+  register(server, "arch_overview", "Start here for broad orientation. Returns only document IDs, titles, summaries, statuses, tags, and filter metadata across an architecture. For a specific topic or question, use arch_search and then read the matching section with collection_read or chapter_read.", {
     ...commonDoc,
     chapter: z.number().int().min(1).max(12).optional(),
     type: z.string().optional().describe("Collection or chapter type filter, such as concept or building_block"),
     tag: z.string().optional(), status: z.string().optional(),
   }, readArchitectureOverview);
+
+  register(server, "arch_search", "Search architecture document titles, summaries, tags, section headings, and body text. Use for specific topics or questions; use arch_overview for broad orientation. Returns ranked section hits without bodies. For collection hits, pass type and id, plus section when present, to collection_read. For fixed chapter pages, pass chapterType, page, and section to chapter_read; for glossary hits, pass chapter='glossary' and section.", {
+    ...commonDoc,
+    query: z.string().min(1).describe("A few distinctive words or a natural-language question."),
+    type: z.string().optional().describe("Filter by collection type, fixed chapter type, or a numeric arc42 chapter number."),
+    chapter: z.number().int().min(1).max(12).optional().describe("Filter by arc42 chapter number, from 1 to 12."),
+    tag: z.string().optional(),
+    status: z.string().optional(),
+    limit: z.number().int().min(1).max(25).optional().describe("Maximum results to return; defaults to 10."),
+  }, async ({ doc, ...input }) => searchArchitecture(await getArchitecture(doc), input));
 
   register(server, "arch_describe", "On-demand authoring guidance. Call this before creating or editing an unfamiliar collection or chapter type to get its purpose, fields, sections, rules, and a valid example.", {
     type: z.enum([...collectionTypes, "introduction", "constraints", "context", "strategy", "glossary"]),
