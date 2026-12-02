@@ -48,7 +48,7 @@ This root package's `arch-mcp` executable points to `packages/server/dist/index.
 
 The registry is stored at `~/.config/arch-mcp/registry.json`. Set `ARCH_MCP_CONFIG` to override the registry file location, for example in tests or isolated environments. Registry entries point to local architecture roots; the server does not clone or synchronize Git repositories.
 
-The server always exposes the same nine tools. Collection and chapter types are parameters, not separate tool registrations.
+The server always exposes the same ten tools. Collection and chapter types are parameters, not separate tool registrations.
 
 ## Architecture documentation layout
 
@@ -67,12 +67,15 @@ summary: A short description for compact architecture overviews.
 
 Frontmatter is a lightweight discovery header. Content belongs in the body; generated metadata sections are rendered from frontmatter where needed for human-readable output. Writes use atomic file replacement, and edits require the SHA-256 hash returned from a read to detect stale content.
 
+`arch_search` builds a section-level MiniSearch index lazily in memory. It checks document hashes on each search so edits made through the MCP server or directly on disk are picked up without restarting the server. Search results contain a section pointer and metadata, not body content.
+
 ## Tools currently implemented
 
-The server exposes nine tools:
+The server exposes ten tools:
 
 - `arch_registry`: list, register, or unregister local roots.
-- `arch_overview`: list document IDs, titles, summaries, and filter metadata without returning bodies.
+- `arch_overview`: list document IDs, titles, summaries, and filter metadata without returning bodies; use for broad orientation.
+- `arch_search`: rank matching document sections by title, summary, tags, headings, and body text; results omit bodies and can be passed to the relevant read tool.
 - `arch_describe`: on-demand templates, writing rules, and examples for a collection or fixed chapter type.
 - `arch_lint`: validate content and metadata using the same definitions as writes, including Mermaid diagrams.
 - `collection_add`, `collection_read`, `collection_edit`: operate on ADRs, concepts, building blocks, runtime scenarios, deployments, quality pages, and risks.
