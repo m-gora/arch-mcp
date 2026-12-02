@@ -25,12 +25,13 @@ Accepted, 2026-11-18
 Keep the always-advertised MCP tool list small without losing clear guidance about when each collection or chapter operation applies.
 
 ## Description
-The external interface groups operations into collection_add/read/edit for ADRs, concepts, building blocks, runtime scenarios, deployment views, quality pages, and risks, plus chapter_read/edit for the fixed arc42 pages and glossary. The type parameter selects the document semantics.
+The external interface groups operations into collection_add/read/edit for ADRs, concepts, building blocks, runtime scenarios, deployment views, quality pages, and risks, plus chapter_read/edit for the fixed arc42 pages and glossary. `arch_overview` provides broad metadata discovery; `arch_search` ranks relevant sections for specific questions. The type parameter selects the document semantics.
 
 arch_describe provides the type-specific purpose, filter fields, section rules, diagram requirements, examples, and writing guidance only when requested. Tool-side validation collects field problems, suggests likely misspellings, and returns corrective hints. ADR superseding is a supported option of collection_add.
 
 ## Guidelines
 - Use arch_overview for broad discovery and summaries.
+- Use arch_search for specific topics, then read a selected section with collection_read or chapter_read.
 - Use collection_read or chapter_read to inspect one item or section.
 - Call arch_describe before creating an unfamiliar type.
 - Pass only lightweight discovery/filter metadata in fields; keep content in sections.

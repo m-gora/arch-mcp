@@ -1,6 +1,6 @@
 ---
 title: arch-mcp System
-summary: Nine stable MCP tools expose registry, discovery, guidance, typed collection, and fixed chapter operations over a shared document core.
+summary: Ten MCP tools expose metadata overview, BM25+-ranked section search, guidance, and typed document operations over local Markdown.
 status: active
 tags: []
 updated: 2026-11-18
@@ -16,8 +16,11 @@ The diagram shows the main runtime and code boundaries. The harness launches the
 ```mermaid
 flowchart LR
   H[Coding harness] <-->|MCP stdio| S[arch-mcp server]
-  S --> T[9 MCP tools]
-  T --> R[Registry and discovery tools]
+  S --> T[10 MCP tools]
+  T --> R[Registry and overview tools]
+  T --> Q[Section search]
+  Q --> I[(Lazy in-memory MiniSearch index)]
+  I --> F[(Local Markdown files)]
   T --> C[Collection operations]
   T --> P[Chapter operations]
   C --> D[Type definitions and validation]
@@ -29,7 +32,7 @@ flowchart LR
 ```
 
 ## Responsibilities
-- Expose the nine-tool MCP interface
+- Expose the ten-tool MCP interface, including full-text section search
 - Validate collection and chapter content
 - Preserve readable Markdown with lightweight discovery metadata
 
